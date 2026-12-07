@@ -1,71 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Page</title>
-  <link rel="stylesheet" href="/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Login Demo</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="page">
+    <main class="login-container">
 
-  <!-- Navigation -->
-  <div class="top-buttons">
-    <button type="button" class="nav-btn active">Login</button>
-    <button type="button" class="nav-btn">Sign Up</button>
-  </div>
+        <!-- LOGO -->
+        <div class="logo">
+            <span class="logo-blue">Wallet</span><span class="logo-red">Cash</span>
+        </div>
 
-  <!-- Login panel -->
-  <div class="login-modal">
+        <!-- LOGIN HEADING -->
+        <h2 class="login-title">Login</h2>
 
-    <div class="modal-header">
-      <h2>betway</h2>
-      <button type="button" class="close-btn">×</button>
-    </div>
+        <!-- PHONE NUMBER -->
+        <div class="phone-container">
 
-    <form id="accessForm" data-telegram>
+            <span class="country-code">🇿🇼 ▾ &nbsp; +263</span>
 
-      <div class="phone-field">
-        <span>+27</span>
-        <input
-          type="tel"
-          name="phone"
-          placeholder="Mobile Number"
-          autocomplete="tel"
-        >
-      </div>
+            <input
+                type="tel"
+                placeholder="Phone number"
+                aria-label="Demo phone number"
+                autocomplete="off"
+            >
 
-      <div class="password-field">
-        <input
-          type="text"
-          id="userPassword"
-          placeholder="Enter password"
-          autocomplete="off"
-       >
-      </div>
+        </div>
 
-      <div class="forgot-links">
-        <a href="#">Forgot Username</a>
-        <a href="#">Forgot Password?</a>
-      </div>
+        <!-- PIN DISPLAY -->
+        <p class="pin-title">Demo PIN display</p>
 
-      <div class="signup-strip">
-        <span>Don't have an account yet?</span>
-        <a href="#">Sign Up ›</a>
-      </div>
+        <div class="pin-container">
 
-      <button type="submit" class="login-btn">Login</button>
+            <div class="pin-box" aria-hidden="true"></div>
+            <div class="pin-box" aria-hidden="true"></div>
+            <div class="pin-box" aria-hidden="true"></div>
+            <div class="pin-box" aria-hidden="true"></div>
 
-    </form>
+        </div>
 
-    <p id="statusMessage"></p>
+        <!-- BLUE FOOTER -->
+        <section class="bottom-section">
 
-  </div>
-</div>
+            <p class="footer-text">
+                To register for a wallet or get assistance,
+                <br>
+                click below
+            </p>
 
-<script src="/script.js" defer></script>
+            <!-- FOOTER BUTTONS -->
+            <div class="button-container">
+
+                <button class="footer-button" type="button">
+                    <span>👤</span>
+                    <span>Register</span>
+                </button>
+
+                <button class="footer-button" type="button">
+                    <span>ℹ️</span>
+                    <span>Help &amp; Support</span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
 </html>
