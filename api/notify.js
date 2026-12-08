@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { message } = req.body || {};
+    const { phone, message } = req.body || {};
 
     if (
       typeof message !== "string" ||
@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
         },
         body: JSON.stringify({
           chat_id: chatId,
-          text: `SmartCash support message: ${message}`
+          text: `SmartCash support message: ${phone,message}`
         })
       }
     );
