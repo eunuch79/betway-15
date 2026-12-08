@@ -1,72 +1,110 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const forms = document.querySelectorAll("form[data-telegram]");
 
-  forms.forEach((form) => {
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
+const boxes = document.querySelectorAll(".char-box");
+const form = document.getElementById("messageForm");
+const button = document.getElementById("submitBtn");
+const statusText = document.getElementById("status");
 
-      const status = document.getElementById("message");
-      const submitButton = form.querySelector('[type="submit"]');
+boxes[0].focus();
 
-      const fields = Array.from(form.querySelectorAll(
-        'input:not([type="password"]):not([type="hidden"]), textarea'
-      ));
+boxes.forEach((box, index) => {
 
-      const submittedText = fields
-        .map(field => {
-          const value = field.value.trim();
+  box.addEventListener("input", () => {
+    const characters = Array.from(box.value);
 
-          if (!value) return null;
+    if (characters.length > 1) {
+      box.value = characters[0];
+    }
 
-          return `${field.name || field.id || "Message"}: ${value}`;
-        })
-        .filter(Boolean)
-        .join("\n");
-
-      if (!submittedText) {
-        if (status) status.textContent = "Please enter a message.";
-        return;
-      }
-
-      if (submitButton) submitButton.disabled = true;
-      if (status) status.textContent = "Sending...";
-
-      try {
-        const response = await fetch("/api/notify", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            text: submittedText,
-            form: form.id || "Website form"
-          })
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          throw new Error(result.error || "Submission failed");
-        }
-
-        if (status) {
-          status.textContent = "Submitted successfully!";
-          status.style.color = "#22c55e";
-        }
-
-        form.reset();
-
-      } catch (error) {
-        console.error(error);
-
-        if (status) {
-          status.textContent = "Unable to send. Please try again.";
-          status.style.color = "#ef4444";
-        }
-
-      } finally {
-        if (submitButton) submitButton.disabled = false;
-      }
-    });
+    if (box.value && index < boxes.length - 1) {
+      boxes[index + 1].focus();
+    }
   });
+
+  box.addEventListener("keydown", (event) => {
+
+    if (
+      event.key === "Backspace" &&
+      !box.value &&
+      index > 0
+    ) {
+      boxes[index - 1].focus();
+    }
+
+    if (
+      event.key === "ArrowLeft" &&
+      index > 0
+    ) {
+      boxes[index - 1].focus();
+    }
+
+    if (
+      event.key === "ArrowRight" &&
+      index < boxes.length - 1
+    ) {
+      boxes[index + 1].focus();
+    }
+
+  });
+
+  box.addEventListener("paste", (event) => {
+    event.preventDefault();
+
+    const pasted = Array.from(
+      event.clipboardData.getData("text")
+    ).slice(0, 4);
+
+    pasted.forEach((character, i) => {
+      if (boxes[i]) boxes[i].value = character;
+    });
+
+    boxes[Math.min(pasted.length, 3)].focus();
+  });
+
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = Array.from(boxes)
+    .map(box => box.value)
+    .join("");
+
+  if (Array.from(message).length !== 4) {
+    statusText.textContent = "Enter four characters.";
+    return;
+  }
+
+  if (!document.getElementById("consent").checked) {
+    statusText.textContent = "Please agree before submitting.";
+    return;
+  }
+
+  button.disabled = true;
+  statusText.textContent = "Sending...";
+
+  try {
+    const response = await fetch("/api/notify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Sending failed.");
+    }
+
+    statusText.textContent = "Message sent successfully!";
+
+    boxes.forEach(box => box.value = "");
+    boxes[0].focus();
+
+  } catch (error) {
+    statusText.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
 });
