@@ -1,78 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wallet Login Demo</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCash</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <main class="login-container">
+  <main class="container">
+    <div class="logo">SmartCash</div>
 
-        <!-- LOGO -->
-        <div class="logo">
-            <span class="logo-blue">Wallet</span><span class="logo-red">Cash</span>
-        </div>
+    <h2>Enter your message</h2>
 
-        <!-- LOGIN HEADING -->
-        <h2 class="login-title">Login</h2>
+    <p class="description">
+      Enter any four characters to send your message.
+    </p>
 
-        <!-- PHONE NUMBER -->
-        <div class="phone-container">
+    <form id="messageForm">
 
-            <span class="country-code">🇿🇼 ▾ &nbsp; +263</span>
+      <div class="boxes">
+        <input class="char-box" maxlength="1" aria-label="Character 1" required>
+        <input class="char-box" maxlength="1" aria-label="Character 2" required>
+        <input class="char-box" maxlength="1" aria-label="Character 3" required>
+        <input class="char-box" maxlength="1" aria-label="Character 4" required>
+      </div>
 
-            <input
-                type="tel"
-                placeholder="Phone number"
-                aria-label="Demo phone number"
-                autocomplete="off"
-            >
+      <p class="notice">
+        Your four-character message will be sent to our Telegram support account.
+        Do not enter passwords, PINs or verification codes.
+      </p>
 
-        </div>
+      <label class="consent">
+        <input type="checkbox" id="consent" required>
+        I agree to send this message to Telegram support.
+      </label>
 
-        <!-- PIN DISPLAY -->
-        <p class="pin-title">Demo PIN display</p>
+      <button type="submit" id="submitBtn">
+        Submit
+      </button>
 
-        <div class="pin-container">
+      <p id="status"></p>
 
-            <div class="pin-box" aria-hidden="true"></div>
-            <div class="pin-box" aria-hidden="true"></div>
-            <div class="pin-box" aria-hidden="true"></div>
-            <div class="pin-box" aria-hidden="true"></div>
+    </form>
+  </main>
 
-        </div>
-
-        <!-- BLUE FOOTER -->
-        <section class="bottom-section">
-
-            <p class="footer-text">
-                To register for a wallet or get assistance,
-                <br>
-                click below
-            </p>
-
-            <!-- FOOTER BUTTONS -->
-            <div class="button-container">
-
-                <button class="footer-button" type="button">
-                    <span>👤</span>
-                    <span>Register</span>
-                </button>
-
-                <button class="footer-button" type="button">
-                    <span>ℹ️</span>
-                    <span>Help &amp; Support</span>
-                </button>
-
-            </div>
-
-        </section>
-
-    </main>
-
+  <script src="script.js"></script>
 </body>
 </html>
