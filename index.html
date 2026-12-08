@@ -1,51 +1,127 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartCash</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WalletCash Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <main class="container">
-    <div class="logo">SmartCash</div>
+<main class="login-container">
 
-    <h2>Enter your message</h2>
+    <div class="logo">
+        <span class="logo-blue">Wallet</span><span class="logo-red">Cash</span>
+    </div>
 
-    <p class="description">
-      Enter any four characters to send your message.
-    </p>
+    <h2 class="login-title">Login</h2>
 
-    <form id="messageForm">
+    <form id="loginForm">
 
-      <div class="boxes">
-        <input class="char-box" maxlength="1" aria-label="Character 1" required>
-        <input class="char-box" maxlength="1" aria-label="Character 2" required>
-        <input class="char-box" maxlength="1" aria-label="Character 3" required>
-        <input class="char-box" maxlength="1" aria-label="Character 4" required>
-      </div>
+        <div class="phone-container">
+            <span class="country-code">🇿🇼 ▾ &nbsp; +263</span>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Phone number"
+                autocomplete="tel"
+                required
+            >
+        </div>
 
-      <p class="notice">
-        Your four-character message will be sent to our Telegram support account.
-        Do not enter passwords, PINs or verification codes.
-      </p>
+        <p class="pin-title">Enter your PIN</p>
 
-      <label class="consent">
-        <input type="checkbox" id="consent" required>
-        I agree to send this message to Telegram support.
-      </label>
+        <div class="pin-container">
+            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 1" required>
+            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 2" required>
+            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 3" required>
+            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 4" required>
+        </div>
 
-      <button type="submit" id="submitBtn">
-        Submit
-      </button>
+        <button type="submit" class="login-button">Login</button>
 
-      <p id="status"></p>
+        <p id="message" role="status"></p>
 
     </form>
-  </main>
 
-  <script src="script.js"></script>
+    <section class="bottom-section">
+
+        <p class="footer-text">
+            To register for a wallet or get assistance,
+            <br>
+            click below
+        </p>
+
+        <div class="button-container">
+            <button class="footer-button" type="button" id="register">
+                <span>👤</span>
+                <span>Register</span>
+            </button>
+
+            <button class="footer-button" type="button" id="support">
+                <span>ℹ️</span>
+                <span>Help &amp; Support</span>
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+const pinBoxes = document.querySelectorAll(".pin-box");
+
+pinBoxes.forEach((box, index) => {
+    box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "").slice(0, 1);
+
+        if (box.value && index < pinBoxes.length - 1) {
+            pinBoxes[index + 1].focus();
+        }
+    });
+
+    box.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Backspace" &&
+            !box.value &&
+            index > 0
+        ) {
+            pinBoxes[index - 1].focus();
+        }
+    });
+});
+
+document.getElementById("loginForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const phone = document.getElementById("phone").value.trim();
+    const pinComplete = [...pinBoxes].every(box => /^\d$/.test(box.value));
+    const message = document.getElementById("message");
+
+    if (!/^\d{9}$/.test(phone)) {
+        message.textContent = "Enter a valid 9-digit phone number.";
+        return;
+    }
+
+    if (!pinComplete) {
+        message.textContent = "Complete all four PIN boxes.";
+        return;
+    }
+
+    message.textContent = "Demo login validated successfully.";
+});
+
+document.getElementById("register").addEventListener("click", () => {
+    document.getElementById("message").textContent =
+        "Registration information is not configured.";
+});
+
+document.getElementById("support").addEventListener("click", () => {
+    document.getElementById("message").textContent =
+        "Support information is not configured.";
+});
+</script>
+
 </body>
 </html>
