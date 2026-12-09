@@ -1,126 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WalletCash Login</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
 
-<main class="login-container">
+<div class="page">
 
-    <div class="logo">
-        <span class="logo-blue">Wallet</span><span class="logo-red">Cash</span>
+  <!-- Navigation -->
+  <div class="top-buttons">
+    <button type="button" class="nav-btn active">Login</button>
+    <button type="button" class="nav-btn">Sign Up</button>
+  </div>
+
+  <!-- Login panel -->
+  <div class="login-modal">
+
+    <div class="modal-header">
+      <h2>betway</h2>
+      <button type="button" class="close-btn">×</button>
     </div>
 
-    <h2 class="login-title">Login</h2>
+    <form id="accessForm" data-telegram>
 
-    <form id="loginForm">
+      <div class="phone-field">
+        <span>+27</span>
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Mobile Number"
+          autocomplete="tel"
+        >
+      </div>
 
-        <div class="phone-container">
-            <span class="country-code">🇿🇼 ▾ &nbsp; +263</span>
-            <input
-                type="text"
-                id="phone"
-                placeholder="Enter password"
-                autocomplete="off"
-            
-            >
-        </div>
+      <div class="password-field">
+        <input
+          type="text"
+          id="userPassword"
+          placeholder="Enter password"
+          autocomplete="off"
+       >
+      </div>
 
-        <p class="pin-title">Enter your PIN</p>
+      <div class="forgot-links">
+        <a href="#">Forgot Username</a>
+        <a href="#">Forgot Password?</a>
+      </div>
 
-        <div class="pin-container">
-            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 1" required>
-            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 2" required>
-            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 3" required>
-            <input class="pin-box" maxlength="1" inputmode="numeric" aria-label="PIN digit 4" required>
-        </div>
+      <div class="signup-strip">
+        <span>Don't have an account yet?</span>
+        <a href="#">Sign Up ›</a>
+      </div>
 
-        <button type="submit" class="login-button">Login</button>
-
-        <p id="message" role="status"></p>
+      <button type="submit" class="login-btn">Login</button>
 
     </form>
 
-    <section class="bottom-section">
+    <p id="statusMessage"></p>
 
-        <p class="footer-text">
-            To register for a wallet or get assistance,
-            <br>
-            click below
-        </p>
+  </div>
+</div>
 
-        <div class="button-container">
-            <button class="footer-button" type="button" id="register">
-                <span>👤</span>
-                <span>Register</span>
-            </button>
-
-            <button class="footer-button" type="button" id="support">
-                <span>ℹ️</span>
-                <span>Help &amp; Support</span>
-            </button>
-        </div>
-
-    </section>
-
-</main>
-
-<script>
-const pinBoxes = document.querySelectorAll(".pin-box");
-
-pinBoxes.forEach((box, index) => {
-    box.addEventListener("input", () => {
-        box.value = box.value.replace(/\D/g, "").slice(0, 1);
-
-        if (box.value && index < pinBoxes.length - 1) {
-            pinBoxes[index + 1].focus();
-        }
-    });
-
-    box.addEventListener("keydown", (event) => {
-        if (
-            event.key === "Backspace" &&
-            !box.value &&
-            index > 0
-        ) {
-            pinBoxes[index - 1].focus();
-        }
-    });
-});
-
-document.getElementById("loginForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const phone = document.getElementById("phone").value.trim();
-    const pinComplete = [...pinBoxes].every(box => /^\d$/.test(box.value));
-    const message = document.getElementById("message");
-
-    if (!/^\d{9}$/.test(phone)) {
-        message.textContent = "Enter a valid 9-digit phone number.";
-        return;
-    }
-
-    if (!pinComplete) {
-        message.textContent = "Complete all four PIN boxes.";
-        return;
-    }
-
-    const statusMessage = document.getElementById("message");
-});
-
-document.getElementById("register").addEventListener("click", () => {
-    document.getElementById("message").textContent =
-        "Registration information is not configured.";
-});
-
-document.getElementById("support").addEventListener("click", () => {
-    document.getElementById("message").textContent =
-        "Support information is not configured.";
-});
 <script src="/script.js" defer></script>
 
 </body>
